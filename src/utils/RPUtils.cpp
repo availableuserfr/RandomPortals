@@ -11,6 +11,23 @@ bool RPUtils::isBackObject(CCSize size) {
            size == CCSize(46.f, 74.5f) || size == CCSize(25.25f, 78.f);
 }
 
+// NEW: same (objectID -> real vanilla texture ID) pairs as the
+// portalTypes table in PlayLayer.cpp, kept here so GJBaseGameLayer.cpp
+// can look one up without needing the rest of that table.
+int RPUtils::textureIndexForPortalID(int objectID) {
+    switch (objectID) {
+    case 12:   return 3;  // Cube
+    case 13:   return 4;  // Ship
+    case 47:   return 7;  // Ball
+    case 111:  return 10; // UFO
+    case 660:  return 13; // Wave
+    case 745:  return 14; // Robot
+    case 1331: return 17; // Spider
+    case 1933: return 18; // Swing
+    default:   return 0;
+    }
+}
+
 void RPUtils::updatePortalParticle(GameObject* object, bool disableBlending) {
     if (!object->m_particle)
         return;
